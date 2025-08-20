@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+  <title>Enforcado Kids — Mobile</title>
+  <meta name="description" content="Jogo do Enforcado para crianças (1 ou 2 jogadores), com música estilo Spectrum.">
+  <meta name="theme-color" content="#14b8a6" />
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Splash iOS comuns -->
+  <link rel="apple-touch-startup-image" href="splash/750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)" />
+  <link rel="apple-touch-startup-image" href="splash/1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3)" />
+  <link rel="apple-touch-startup-image" href="splash/1284x2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3)" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>🎈 Enforcado Kids</h1>
+    <div class="sound-controls">
+      <button id="btn-music" class="btn pill">🎵 <span id="music-state">ON</span></button>
+      <button id="btn-sfx" class="btn pill">🔊 <span id="sfx-state">ON</span></button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="panel settings" aria-label="Configurações">
+      <div class="mode-select">
+        <label class="radio"><input type="radio" name="mode" value="1p" checked> 1 Jog</label>
+        <label class="radio"><input type="radio" name="mode" value="2p"> 2 Jog</label>
+      </div>
+
+      <div id="onep-settings">
+        <label class="label">Categoria
+          <select id="category">
+            <option value="aleatorio">Aleatório</option>
+            <option value="animais">Animais</option>
+            <option value="paises">Países</option>
+            <option value="frutas">Frutas</option>
+            <option value="cores">Cores</option>
+            <option value="objetos">Objetos</option>
+            <option value="profissoes">Profissões</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="twop-settings" class="hidden">
+        <label class="label">Palavra
+          <input id="custom-word" type="password" placeholder="Escreve a palavra">
+        </label>
+        <label class="label">Dica (opcional)
+          <input id="custom-hint" type="text" placeholder="Uma dica para ajudar">
+        </label>
+        <label class="label checkbox">
+          <input id="show-word-toggle" type="checkbox">
+          <span>Mostrar palavra</span>
+        </label>
+      </div>
+
+      <div class="start-row">
+        <button id="btn-start" class="btn primary">▶️ Começar</button>
+        <button id="btn-new" class="btn">🔁 Nova</button>
+      </div>
+
+      <div class="stats">
+        <div>✅ <span id="score-wins">0</span></div>
+        <div>❌ <span id="score-losses">0</span></div>
+      </div>
+    </section>
+
+    <section class="panel board" aria-live="polite">
+      <div class="top-row">
+        <div class="hint">💡 <span id="hint-text">—</span></div>
+        <div class="lives">❤️ <span id="lives">6</span></div>
+      </div>
+
+      <div class="svg-wrap">
+        <svg id="hangman" viewBox="0 0 200 220" aria-hidden="true">
+          <line x1="20" y1="200" x2="120" y2="200" class="gallow"/>
+          <line x1="70" y1="200" x2="70" y2="20" class="gallow"/>
+          <line x1="68" y1="20" x2="150" y2="20" class="gallow"/>
+          <line x1="148" y1="20" x2="148" y2="45" class="gallow"/>
+          <line x1="148" y1="45" x2="148" y2="60" class="rope part part-1"/>
+          <circle cx="148" cy="75" r="15" class="man part part-2"/>
+          <line x1="148" y1="90" x2="148" y2="130" class="man part part-3"/>
+          <line x1="148" y1="100" x2="130" y2="115" class="man part part-4"/>
+          <line x1="148" y1="100" x2="166" y2="115" class="man part part-5"/>
+          <line x1="148" y1="130" x2="135" y2="155" class="man part part-6"/>
+          <line x1="148" y1="130" x2="161" y2="155" class="man part part-7"/>
+        </svg>
+      </div>
+
+      <div id="word" class="word">—</div>
+
+      <div id="keyboard" class="keyboard" aria-label="teclado"></div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 id="modal-title">Fim de Jogo</h3>
+      <p id="modal-text"></p>
+      <div class="modal-actions">
+        <button id="btn-try-again" class="btn primary">🔁 Jogar de novo</button>
+        <button id="btn-share" class="btn">📤 Partilhar</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <small>Otimizado para telemóvel • Pode instalar como app (PWA)</small>
+  </footer>
+
+  <script src="main.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+    }
+  </script>
+</body>
+</html>
